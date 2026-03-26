@@ -1,0 +1,187 @@
+{
+  "info": {
+    "_postman_id": "bc2025-6-inventory",
+    "name": "Inventory Service",
+    "description": "Postman collection for Inventory Service (Lab 6)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3000" },
+    { "key": "item_id",  "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Register Item (POST /register)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": { "raw": "{{base_url}}/register", "host": ["{{base_url}}"], "path": ["register"] },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "inventory_name", "value": "Test Item", "type": "text" },
+            { "key": "description",    "value": "This is a test item description", "type": "text" },
+            { "key": "photo",          "type": "file", "src": "" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get All Items (GET /inventory)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{base_url}}/inventory", "host": ["{{base_url}}"], "path": ["inventory"] }
+      }
+    },
+    {
+      "name": "Get Item by ID (GET /inventory/:id)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/inventory/{{item_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["inventory", "{{item_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Update Item (PUT /inventory/:id)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "{{base_url}}/inventory/{{item_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["inventory", "{{item_id}}"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"inventory_name\": \"Updated Name\",\n  \"description\": \"Updated description\"\n}",
+          "options": { "raw": { "language": "json" } }
+        }
+      }
+    },
+    {
+      "name": "Delete Item (DELETE /inventory/:id)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/inventory/{{item_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["inventory", "{{item_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Get Photo (GET /inventory/:id/photo)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/inventory/{{item_id}}/photo",
+          "host": ["{{base_url}}"],
+          "path": ["inventory", "{{item_id}}", "photo"]
+        }
+      }
+    },
+    {
+      "name": "Update Photo (PUT /inventory/:id/photo)",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/inventory/{{item_id}}/photo",
+          "host": ["{{base_url}}"],
+          "path": ["inventory", "{{item_id}}", "photo"]
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "photo", "type": "file", "src": "" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search Item (POST /search)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": { "raw": "{{base_url}}/search", "host": ["{{base_url}}"], "path": ["search"] },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "id",           "value": "{{item_id}}", "type": "text" },
+            { "key": "includePhoto", "value": "on",          "type": "text" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Register Form (GET /RegisterForm.html)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/RegisterForm.html",
+          "host": ["{{base_url}}"],
+          "path": ["RegisterForm.html"]
+        }
+      }
+    },
+    {
+      "name": "Get Search Form (GET /SearchForm.html)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/SearchForm.html",
+          "host": ["{{base_url}}"],
+          "path": ["SearchForm.html"]
+        }
+      }
+    },
+    {
+      "name": "Register — Missing Name 400 (POST /register)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": { "raw": "{{base_url}}/register", "host": ["{{base_url}}"], "path": ["register"] },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "inventory_name", "value": "", "type": "text" },
+            { "key": "description",    "value": "No name provided", "type": "text" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Item 404 (GET /inventory/nonexistent)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/inventory/nonexistent-id",
+          "host": ["{{base_url}}"],
+          "path": ["inventory", "nonexistent-id"]
+        }
+      }
+    },
+    {
+      "name": "Wrong Method 405 (DELETE /inventory)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/inventory",
+          "host": ["{{base_url}}"],
+          "path": ["inventory"]
+        }
+      }
+    }
+  ]
+}
